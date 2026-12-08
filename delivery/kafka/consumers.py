@@ -23,6 +23,7 @@ class KafkaConsumer:
         self.consumer.subscribe([
             KafkaTopic.CDEK_ORDER_ACCEPTED,
             KafkaTopic.CDEK_ORDER_DELETE_ACCEPTED,
+            KafkaTopic.CDEK_CLIENT_RETURN_ACCEPTED,
         ])
 
     def run(self):

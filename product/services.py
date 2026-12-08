@@ -126,7 +126,9 @@ class CartService:
     @staticmethod
     def get_or_create_cart(user):
         """Получает корзину пользователя или создает новую, если она не существует."""
-        cart, _ = Cart.objects.get_or_create(
+        cart, _ = Cart.objects.prefetch_related(
+            "items__unique_product",
+        ).get_or_create(
             owner=user,
         )
         return cart

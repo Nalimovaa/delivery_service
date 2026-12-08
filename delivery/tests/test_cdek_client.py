@@ -5,6 +5,7 @@ python manage.py test delivery.tests.test_cdek_client
 import unittest
 
 from delivery.adapters.cdek import CDEKAdapter
+from delivery.schemas.tariffs import AvailableTariffsResponseSchema
 
 
 class CDEKAdapterTestCase(unittest.TestCase):
@@ -32,7 +33,7 @@ class CDEKAdapterTestCase(unittest.TestCase):
         """
         Клиент должен успешно получать OAuth-токен.
         """
-        self.assertIsNone(
+        self.assertIsNotNone(
             self.adapter.client._access_token
         )
 
@@ -52,6 +53,6 @@ class CDEKAdapterTestCase(unittest.TestCase):
         """
         result = self.adapter.get_all_tariffs()
 
-        self.assertIsInstance(result, dict)
-        self.assertIn("tariff_codes", result)
-        self.assertGreater(len(result["tariff_codes"]), 0)
+        self.assertIsInstance(result, AvailableTariffsResponseSchema)
+        self.assertTrue(hasattr(result, "tariff_codes"))
+        self.assertGreater(len(result.tariff_codes), 0)

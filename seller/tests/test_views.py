@@ -7,14 +7,14 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from delivery.models import CDEKTariff, DeliveryType
-from seller.models import Shop, ShopDeliverySetting, SellerRequest, SellerRequestStatus
+from seller.models import Shop, CDEKShopDeliverySetting, SellerRequest, SellerRequestStatus
 from users.models import User, Role, UserRole
 from django.test import TestCase
 
 
 
 
-class TestShopDeliverySettingView(APITestCase):
+class TestCDEKShopDeliverySettingView(APITestCase):
     """ Тестирование API для управления настройками доставки магазина.
 
         Проверяются:
@@ -64,7 +64,7 @@ class TestShopDeliverySettingView(APITestCase):
         return_value=True,
     )
     @patch(
-        "seller.views.ShopDeliverySettingViewSet.get_user_shop"
+        "seller.views.CDEKShopDeliverySettingViewSet.get_user_shop"
     )
     def test_list(
         self,
@@ -79,7 +79,7 @@ class TestShopDeliverySettingView(APITestCase):
 
         mocked_shop.return_value = self.shop
 
-        ShopDeliverySetting.objects.create(
+        CDEKShopDeliverySetting.objects.create(
             shop=self.shop,
             tariff=self.tariff,
         )
@@ -102,10 +102,10 @@ class TestShopDeliverySettingView(APITestCase):
         return_value=True,
     )
     @patch(
-        "seller.services.ShopDeliverySettingService.get_available_tariff_codes"
+        "seller.services.CDEKShopDeliverySettingService.get_available_tariff_codes"
     )
     @patch(
-        "seller.views.ShopDeliverySettingViewSet.get_user_shop"
+        "seller.views.CDEKShopDeliverySettingViewSet.get_user_shop"
     )
     def test_create(
         self,
@@ -142,7 +142,7 @@ class TestShopDeliverySettingView(APITestCase):
         return_value=True,
     )
     @patch(
-        "seller.views.ShopDeliverySettingViewSet.get_user_shop"
+        "seller.views.CDEKShopDeliverySettingViewSet.get_user_shop"
     )
     def test_delete(
         self,
@@ -157,7 +157,7 @@ class TestShopDeliverySettingView(APITestCase):
 
         mocked_shop.return_value = self.shop
 
-        ShopDeliverySetting.objects.create(
+        CDEKShopDeliverySetting.objects.create(
             shop=self.shop,
             tariff=self.tariff,
         )
@@ -172,7 +172,7 @@ class TestShopDeliverySettingView(APITestCase):
         )
 
         self.assertEqual(
-            ShopDeliverySetting.objects.count(),
+            CDEKShopDeliverySetting.objects.count(),
             0,
         )
 
@@ -232,6 +232,7 @@ class TestShopViewSet(APITestCase):
         "users.permissions.RolePermission.has_object_permission",
         return_value=True,
     )
+    @patch("delivery.factories.delivery.DeliveryFactory.validate")
     @patch(
         "seller.views.DeliveryFactory.initialize",
     )
@@ -251,6 +252,11 @@ class TestShopViewSet(APITestCase):
             "/api/shops/",
             {
                 "name": "New shop",
+                "location_from": "Самара",
+                "location_from_region": "Самарская область",
+                "address": "ул. Ленина, 1",
+                "postal_code": "443001",
+                "phone_number": "+79991234567",
                 "carrier": DeliveryType.CDEK,
             },
             format="json",

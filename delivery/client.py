@@ -68,6 +68,8 @@ class CDEKClient(BaseDeliveryClient):
         self.client_secret = os.environ.get('CDEK_CLIENT_SECRET')
         self.base_url = os.environ.get('CDEK_BASE_URL')
 
+        self.timeout = int(os.environ.get('CDEK_TIMEOUT', 30))
+
         self.session = requests.Session()
 
         self._access_token = None
@@ -106,6 +108,7 @@ class CDEKClient(BaseDeliveryClient):
                 "client_id": self.client_id,
                 "client_secret": self.client_secret,
             },
+            timeout=self.timeout,
         )
 
         response_data = response.json()
@@ -135,7 +138,7 @@ class CDEKClient(BaseDeliveryClient):
     def get(self, path, params=None):
         """Отправляет GET-запрос."""
         url = f"{self.base_url}{path}"
-        response = self.session.get(url, headers=self._build_headers(), params=params)
+        response = self.session.get(url, headers=self._build_headers(), params=params, timeout=self.timeout,)
         # print("\n===== CDEK DEBUG =====")
         # print("URL:", response.url)
         # print("STATUS:", response.status_code)
@@ -151,7 +154,7 @@ class CDEKClient(BaseDeliveryClient):
     def post(self, path, json=None):
         """Отправляет POST-запрос."""
         url = f"{self.base_url}{path}"
-        response = self.session.post(url, headers=self._build_headers(), json=json)
+        response = self.session.post(url, headers=self._build_headers(), json=json, timeout=self.timeout,)
         # print("\n===== CDEK DEBUG =====")
         # print("URL:", response.url)
         # print("STATUS:", response.status_code)
@@ -167,7 +170,7 @@ class CDEKClient(BaseDeliveryClient):
     def delete(self, path, params=None):
         """Отправляет DELETE-запрос."""
         url = f"{self.base_url}{path}"
-        response = self.session.delete(url, headers=self._build_headers(), params=params)
+        response = self.session.delete(url, headers=self._build_headers(), params=params, timeout=self.timeout,)
         response_data = response.json()
         if response.ok:
             return response_data

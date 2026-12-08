@@ -89,7 +89,7 @@ class TestUserViewSet(APITestCase):
                 "first_name": "New",
                 "last_name": "User",
                 "middle_name": "Middle",
-                "phone_number": "+1234567890",
+                "phone_number": "+79991234567",
                 "location_to": "Test City",
                 "password": "12345678",
                 "password_repeat": "12345678",

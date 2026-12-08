@@ -8,13 +8,13 @@ from django.test import TestCase
 from delivery.enums import DeliveryType
 from delivery.models import CDEKTariff
 from seller.models import Shop, CDEKShopDeliverySetting, SellerRequestStatus, SellerRequest
-from seller.services import ShopDeliverySettingService, SellerService, SellerRequestService
+from seller.services import CDEKShopDeliverySettingService, SellerService, SellerRequestService
 from users.models import User, Role, UserRole
 
 
-class TestShopDeliverySettingService(TestCase):
+class TestCDEKShopDeliverySettingService(TestCase):
     """
-    Тесты сервиса ShopDeliverySettingService.
+    Тесты сервиса CDEKShopDeliverySettingService.
 
     Проверяется:
     - сохранение выбранных тарифов магазина;
@@ -47,10 +47,10 @@ class TestShopDeliverySettingService(TestCase):
             is_active=True,
         )
 
-        self.service = ShopDeliverySettingService()
+        self.service = CDEKShopDeliverySettingService()
 
     @patch.object(
-        ShopDeliverySettingService,
+        CDEKShopDeliverySettingService,
         "get_available_tariff_codes",
     )
     def test_save_tariffs(self, mocked_codes):
@@ -69,7 +69,7 @@ class TestShopDeliverySettingService(TestCase):
         )
 
     @patch.object(
-        ShopDeliverySettingService,
+        CDEKShopDeliverySettingService,
         "get_available_tariff_codes",
     )
     def test_invalid_tariff(self, mocked_codes):

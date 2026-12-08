@@ -54,6 +54,7 @@ class AvailableTariffSchema(BaseModel):
 
 class AvailableTariffsResponseSchema(BaseModel):
     tariff_codes: List[AvailableTariffSchema]
+    errors: list[dict] | None = None
 
 
 # Схема для CDEKAdapter.pre_calculate_delivery()

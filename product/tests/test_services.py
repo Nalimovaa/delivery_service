@@ -248,7 +248,7 @@ class TestStockService(TestCase):
         """Резервирует необходимое количество товара."""
 
         result = StockService.reserve(
-            unique_product_id=self.unique_product.id,
+            unique_product=self.unique_product,
             amount=4,
         )
 
@@ -272,7 +272,7 @@ class TestStockService(TestCase):
             "Недостаточно товара на складе.",
         ):
             StockService.reserve(
-                unique_product_id=self.unique_product.id,
+                unique_product=self.unique_product,
                 amount=11,
             )
 
@@ -291,7 +291,7 @@ class TestStockService(TestCase):
             "Количество должно быть больше нуля.",
         ):
             StockService.reserve(
-                unique_product_id=self.unique_product.id,
+                unique_product=self.unique_product,
                 amount=0,
             )
 
@@ -310,7 +310,7 @@ class TestStockService(TestCase):
             "Количество должно быть больше нуля.",
         ):
             StockService.reserve(
-                unique_product_id=self.unique_product.id,
+                unique_product=self.unique_product,
                 amount=-2,
             )
 
